@@ -1,6 +1,6 @@
 import java.awt.*;
 
-public class marsAlien { //all my variables are listed here
+public class JupiterAlien { //all my variables are listed here
     String name;
     Image aliveImage;
     Image deadImage;
@@ -20,7 +20,7 @@ public class marsAlien { //all my variables are listed here
     boolean right = false;
     int health;
 
-    public marsAlien(int xposInput, int yposInput, double dxInput,
+    public JupiterAlien(int xposInput, int yposInput, double dxInput,
                         double dyInput, int widthInput, int heightInput, int healthInput) {//creates the character
         xpos = xposInput;
         ypos = yposInput;

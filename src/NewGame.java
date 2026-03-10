@@ -14,84 +14,84 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
 //Array == make an array of planets
     //make a YOU WIN picture with the instructions to press a key in order
 
+    //IMPORTANT NOTE: TO MOVE BACK TO THE HOME SCREEN, PRESS THE STAR
+
 
     //these are the images that show up, both characters and backgrounds, defines them
-    Image background; // draws the background
-    Image backgroundPlanet1; // draws the background for when the planet is Saturn
-    Image backgroundWinScreen;// draws the success background
-    Image backgroundPlanet2; // draws the background for when the planet is Jupiter
-    Alien alien; // draws the main character
-    Planet Saturn; // draws Saturn
-    Planet Jupiter; //
-    int stage = 0;
-    octopusAlien[] octopus1;
-    octopusAlien octopus2;
-    Prize orangeFlower1;
-    nextStep star;
-    jupiterAlien[] jupiter1;
-    marsAlien[] mars1;
-    Prize purpleFlower;
-    Planet Mars;
-    Image backgroundPlanet3;
-    Image number1;
-    Image number2;
-    Image number3;
-    Prize pinkFlower;
-    Image finalWinScreen;
-
-
+    Image background; // creates the background
+    Image backgroundPlanet1; // creates the background for when the planet is Saturn
+    Image backgroundWinScreen;// creates the success background
+    Image backgroundPlanet2; // creates the background for when the planet is Jupiter
+    Alien alien; // creates the main character
+    Planet saturn; // creates Saturn
+    Planet Jupiter; // creates Jupiter
+    int stage = 0; // sets the setting to 0, the outer space scene
+    OctopusAlien[] octopus1; // creates an array of octopus aliens
+    OctopusAlien octopus2; // creates an extra octopus alien
+    Prize orangeFlower1; // creates the orange flower
+    NextStep star; // creates the star
+    JupiterAlien[] jupiter1; // creates the array of Jupiter aliens
+    MarsAlien[] mars1; // creates array of Mars aliens
+    Prize purpleFlower; // creates the purple flower prize
+    Planet Mars; // creates the planet Mars
+    Image backgroundPlanet3; // draws the background for Mars
+    Image number1; // draws my number 1
+    Image number2; // draws my number 2
+    Image number3; // draws my number 3
+    Prize pinkFlower; // draws the pink flower prize
+    Image finalWinScreen; // makes the game-end screen
 
     public NewGame() { // NewGame constructor
         setUpGraphics();
         //This section creates the characters necessary for the game
-        background = Toolkit.getDefaultToolkit().getImage("space.jpg");
-        backgroundPlanet1 = Toolkit.getDefaultToolkit().getImage("saturn place.jpg");
-        backgroundPlanet2= Toolkit.getDefaultToolkit().getImage("jupiter place.jpg");
-        backgroundPlanet3= Toolkit.getDefaultToolkit().getImage("marssurface.jpg");
-        alien = new Alien(400,400,4,4,60,40,20);
-        alien.aliveImage = Toolkit.getDefaultToolkit().getImage("ufo.png");
-        Saturn = new Planet(200,400,4,4,100,100,40);
-        Saturn.aliveImage = Toolkit.getDefaultToolkit().getImage("saturn.png");
-        Jupiter = new Planet(600,300,0,0,100,100,40);
-        Jupiter.aliveImage = Toolkit.getDefaultToolkit().getImage("Jupiter.png");
-        Mars = new Planet(100,100,0,0,100,100,40);
-        Mars.aliveImage = Toolkit.getDefaultToolkit().getImage("mars.png");
-        number1 = Toolkit.getDefaultToolkit().getImage("1.png");
-        number2 = Toolkit.getDefaultToolkit().getImage("2.png");
-        number3 = Toolkit.getDefaultToolkit().getImage("3.png");
-        octopus1= new octopusAlien[5];
-        for (int i = 0; i < octopus1.length; i++) {
-            octopus1[i] = new octopusAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
+        background = Toolkit.getDefaultToolkit().getImage("space.jpg"); // makes the image for the original background
+        backgroundPlanet1 = Toolkit.getDefaultToolkit().getImage("saturn place.jpg"); // makes the image for the Saturn background
+        backgroundPlanet2= Toolkit.getDefaultToolkit().getImage("jupiter place.jpg"); // makes the image for the Jupiter background
+        backgroundPlanet3= Toolkit.getDefaultToolkit().getImage("marssurface.jpg"); // makes the image for the Mars background
+        alien = new Alien(400,400,4,4,60,40,20); // creates the alien character!
+        alien.aliveImage = Toolkit.getDefaultToolkit().getImage("ufo.png");// creates the alien image
+        saturn = new Planet(200,400,4,4,100,100,40); // creates the planet image
+        saturn.aliveImage = Toolkit.getDefaultToolkit().getImage("saturn.png"); // creates the image for Saturn
+        Jupiter = new Planet(600,300,0,0,100,100,40); // creates Jupiter
+        Jupiter.aliveImage = Toolkit.getDefaultToolkit().getImage("Jupiter.png"); // creates the image for Jupiter
+        Mars = new Planet(100,100,0,0,100,100,40); // creates the image for Mars
+        Mars.aliveImage = Toolkit.getDefaultToolkit().getImage("mars.png"); // creates the image for Mars
+        number1 = Toolkit.getDefaultToolkit().getImage("1.png"); //creates the number one image
+        number2 = Toolkit.getDefaultToolkit().getImage("2.png");// creates the number two image
+        number3 = Toolkit.getDefaultToolkit().getImage("3.png"); // creates the number three image
+        octopus1= new OctopusAlien[5]; // creates the octopus alien array
+        for (int i = 0; i < octopus1.length; i++) { //creates the octopus array
+            octopus1[i] = new OctopusAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
             octopus1[i].aliveImage = Toolkit.getDefaultToolkit().getImage("octopus.png");
             octopus1[i].isAlive = false;
         }
-        jupiter1= new jupiterAlien[5];
+        jupiter1= new JupiterAlien[5]; // creates the Jupiter alien array
         for (int i = 0; i < jupiter1.length; i++) {
-            jupiter1[i] = new jupiterAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
+            jupiter1[i] = new JupiterAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
             jupiter1[i].aliveImage = Toolkit.getDefaultToolkit().getImage("horse.png");
             jupiter1[i].isAlive = false;
         }
-        mars1 = new marsAlien[5];
+        mars1 = new MarsAlien[5]; // creates the Mars alien array
         for (int i = 0; i < mars1.length; i++) {
-            mars1[i] = new marsAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
+            mars1[i] = new MarsAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
             mars1[i].aliveImage = Toolkit.getDefaultToolkit().getImage("redbird.png");
             mars1[i].isAlive = false;
         }
-        octopus2 = new octopusAlien(500,700,2,6,50,50,40);
+        octopus2 = new OctopusAlien(500,700,2,6,50,50,40);//creates the new alien
         octopus2.aliveImage = Toolkit.getDefaultToolkit().getImage("octopus.png");
         octopus2.isAlive = false;
-        orangeFlower1 = new Prize(600,600,0,0,30,30,20);
+        orangeFlower1 = new Prize(600,600,0,0,30,30,20);//creates the new flower
         orangeFlower1.isAlive = false;
         orangeFlower1.aliveImage= Toolkit.getDefaultToolkit().getImage("orange flower.png");
-        purpleFlower = new Prize(400,600,0,0,30,30,20);
+        purpleFlower = new Prize(400,600,0,0,30,30,20);//creates the new purple flower
         purpleFlower.isAlive = false;
         purpleFlower.aliveImage= Toolkit.getDefaultToolkit().getImage("purpleflower.png");
-        pinkFlower = new Prize(800,100,0,0,30,30,20);
+        pinkFlower = new Prize(800,100,0,0,30,30,20); // creates the new pink flower
         pinkFlower.isAlive = false;
         pinkFlower.aliveImage= Toolkit.getDefaultToolkit().getImage("pinkflower.png");
         backgroundWinScreen = Toolkit.getDefaultToolkit().getImage("better win screen.png");
         finalWinScreen = Toolkit.getDefaultToolkit().getImage("finalwinscreen.png");
-        star = new nextStep(500,500,0,0,50,50,20);
+        star = new NextStep(500,500,0,0,50,50,20);//creates the star character
         star.aliveImage = Toolkit.getDefaultToolkit().getImage("star.png");
         //places the characters on the screen at certain coordinates, decides the speed at which they move and their sizes
 
@@ -113,7 +113,7 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
         octopus2.move();
     }
 
-    public void checkCollision(){ // what happens when the octopus and alien collide
+    public void checkCollision(){ // what happens when various characters collide
         for (int i = 0; i < octopus1.length; i++) {
             if(octopus1[i].hitbox.intersects(alien.hitbox) && octopus1[i].isAlive){
                 System.out.println("crash");
@@ -149,14 +149,11 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
     }
 
 
-    public void endGame(){  //tbd
-
-    }
 
 
 
     private void render() {
-        //draws my characters
+        //draws my characters, depending on the stage
         Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
         g.clearRect(0, 0, WIDTH, HEIGHT);
         if (stage == 0) {
@@ -164,10 +161,10 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
                 octopus1[i].isAlive = false;
             }
             octopus2.isAlive = false;
-            Saturn.isAlive = true;
+            saturn.isAlive = true;
             g.drawImage(background, 0, 0, WIDTH, HEIGHT, null);
             g.drawImage(number1, 200, 400, 30, 30, null);
-            g.drawImage(Saturn.aliveImage,Saturn.xpos,Saturn.ypos,Saturn.width,Saturn.height,null);
+            g.drawImage(saturn.aliveImage,saturn.xpos,saturn.ypos,saturn.width,saturn.height,null);
             g.drawImage(alien.aliveImage,alien.xpos,alien.ypos,alien.width,alien.height,null);
             g.drawImage(Jupiter.aliveImage,Jupiter.xpos,Jupiter.ypos,Jupiter.width,Jupiter.height,null);
             g.drawImage(number2, 600, 300, 30, 30, null);
@@ -181,7 +178,7 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
             g.drawImage(backgroundPlanet1, 0, 0, WIDTH, HEIGHT, null);
             g.drawImage(alien.aliveImage,alien.xpos,alien.ypos,alien.width,alien.height,null);
             g.drawImage(octopus2.aliveImage,octopus2.xpos,octopus2.ypos,octopus2.width,octopus2.height,null);
-            Saturn.isAlive = false;
+            saturn.isAlive = false;
             orangeFlower1.isAlive = true;
             g.drawImage(orangeFlower1.aliveImage,orangeFlower1.xpos,orangeFlower1.ypos,orangeFlower1.width,orangeFlower1.height,null);
             for (int i = 0; i < octopus1.length; i++) {
@@ -264,7 +261,7 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
             moveThings();//move all the game objects
             checkCollision();
 
-            endGame();
+
 
             render();  // paint the graphics
             pause(10); // sleep for 10 ms
@@ -369,7 +366,7 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
         System.out.println(Jupiter.hitbox.contains(mouseX,mouseY));
         System.out.println(Jupiter.isAlive);
         System.out.println(stage);
-        if (Saturn.hitbox.contains(mouseX,mouseY)){
+        if (saturn.hitbox.contains(mouseX,mouseY)){
             System.out.println("Clicked on Planet");
         }
         else if (star.hitbox.contains(mouseX,mouseY) && star.isAlive == true && stage ==2){
@@ -390,7 +387,7 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
         System.out.println("mouse released!");
         int mouseX = e.getX();
         int mouseY = e.getY();
-        if (Saturn.hitbox.contains(mouseX,mouseY)){
+        if (saturn.hitbox.contains(mouseX,mouseY)){
             System.out.println("Clicked on Planet");
             stage = 1;
         }

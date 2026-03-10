@@ -1,8 +1,6 @@
-import org.w3c.dom.css.Rect;
-
 import java.awt .*;
 
-public class nextStep {    //all my variables are listed here
+public class NextStep {    //all my variables are listed here
     String name;
     Image aliveImage;
     Image deadImage;
@@ -22,7 +20,7 @@ public class nextStep {    //all my variables are listed here
     boolean right = false;
     int health;
 
-    public nextStep(int xposInput, int yposInput, double dxInput,
+    public NextStep(int xposInput, int yposInput, double dxInput,
                     double dyInput, int widthInput, int heightInput, int healthInput) {//creates the character
         xpos = xposInput;
         ypos = yposInput;
