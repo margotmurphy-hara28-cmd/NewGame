@@ -16,18 +16,28 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
 
 
     //these are the images that show up, both characters and backgrounds, defines them
-    Image background;
-    Image backgroundPlanet1;
-    Image backgroundWinScreen;
-    Image backgroundPlanet2;
-    Alien alien;
-    Planet Saturn;
-    Planet Jupiter;
+    Image background; // draws the background
+    Image backgroundPlanet1; // draws the background for when the planet is Saturn
+    Image backgroundWinScreen;// draws the success background
+    Image backgroundPlanet2; // draws the background for when the planet is Jupiter
+    Alien alien; // draws the main character
+    Planet Saturn; // draws Saturn
+    Planet Jupiter; //
     int stage = 0;
     octopusAlien[] octopus1;
     octopusAlien octopus2;
     Prize orangeFlower1;
     nextStep star;
+    jupiterAlien[] jupiter1;
+    marsAlien[] mars1;
+    Prize purpleFlower;
+    Planet Mars;
+    Image backgroundPlanet3;
+    Image number1;
+    Image number2;
+    Image number3;
+    Prize pinkFlower;
+    Image finalWinScreen;
 
 
 
@@ -37,17 +47,35 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
         background = Toolkit.getDefaultToolkit().getImage("space.jpg");
         backgroundPlanet1 = Toolkit.getDefaultToolkit().getImage("saturn place.jpg");
         backgroundPlanet2= Toolkit.getDefaultToolkit().getImage("jupiter place.jpg");
+        backgroundPlanet3= Toolkit.getDefaultToolkit().getImage("marssurface.jpg");
         alien = new Alien(400,400,4,4,60,40,20);
         alien.aliveImage = Toolkit.getDefaultToolkit().getImage("ufo.png");
         Saturn = new Planet(200,400,4,4,100,100,40);
         Saturn.aliveImage = Toolkit.getDefaultToolkit().getImage("saturn.png");
         Jupiter = new Planet(600,300,0,0,100,100,40);
         Jupiter.aliveImage = Toolkit.getDefaultToolkit().getImage("Jupiter.png");
+        Mars = new Planet(100,100,0,0,100,100,40);
+        Mars.aliveImage = Toolkit.getDefaultToolkit().getImage("mars.png");
+        number1 = Toolkit.getDefaultToolkit().getImage("1.png");
+        number2 = Toolkit.getDefaultToolkit().getImage("2.png");
+        number3 = Toolkit.getDefaultToolkit().getImage("3.png");
         octopus1= new octopusAlien[5];
         for (int i = 0; i < octopus1.length; i++) {
             octopus1[i] = new octopusAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
             octopus1[i].aliveImage = Toolkit.getDefaultToolkit().getImage("octopus.png");
             octopus1[i].isAlive = false;
+        }
+        jupiter1= new jupiterAlien[5];
+        for (int i = 0; i < jupiter1.length; i++) {
+            jupiter1[i] = new jupiterAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
+            jupiter1[i].aliveImage = Toolkit.getDefaultToolkit().getImage("horse.png");
+            jupiter1[i].isAlive = false;
+        }
+        mars1 = new marsAlien[5];
+        for (int i = 0; i < mars1.length; i++) {
+            mars1[i] = new marsAlien(200+(4*i),200+(4*i),3+i,2+i,50,50,40);
+            mars1[i].aliveImage = Toolkit.getDefaultToolkit().getImage("redbird.png");
+            mars1[i].isAlive = false;
         }
         octopus2 = new octopusAlien(500,700,2,6,50,50,40);
         octopus2.aliveImage = Toolkit.getDefaultToolkit().getImage("octopus.png");
@@ -55,7 +83,14 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
         orangeFlower1 = new Prize(600,600,0,0,30,30,20);
         orangeFlower1.isAlive = false;
         orangeFlower1.aliveImage= Toolkit.getDefaultToolkit().getImage("orange flower.png");
+        purpleFlower = new Prize(400,600,0,0,30,30,20);
+        purpleFlower.isAlive = false;
+        purpleFlower.aliveImage= Toolkit.getDefaultToolkit().getImage("purpleflower.png");
+        pinkFlower = new Prize(800,100,0,0,30,30,20);
+        pinkFlower.isAlive = false;
+        pinkFlower.aliveImage= Toolkit.getDefaultToolkit().getImage("pinkflower.png");
         backgroundWinScreen = Toolkit.getDefaultToolkit().getImage("better win screen.png");
+        finalWinScreen = Toolkit.getDefaultToolkit().getImage("finalwinscreen.png");
         star = new nextStep(500,500,0,0,50,50,20);
         star.aliveImage = Toolkit.getDefaultToolkit().getImage("star.png");
         //places the characters on the screen at certain coordinates, decides the speed at which they move and their sizes
@@ -68,6 +103,12 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
         alien.disappear();
         for (int i = 0; i < octopus1.length; i++) {
             octopus1[i].move();
+        }
+        for (int i = 0; i < jupiter1.length; i++) {
+            jupiter1[i].move();
+        }
+        for (int i = 0; i < mars1.length; i++) {
+            mars1[i].move();
         }
         octopus2.move();
     }
@@ -83,6 +124,26 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
                 orangeFlower1.width = 0;
                 orangeFlower1.height = 0;
                 stage = 2;
+            }
+            else if(jupiter1[i].hitbox.intersects(alien.hitbox) && jupiter1[i].isAlive){
+                System.out.println("crash");
+                stage=0;
+            }
+            else if(alien.hitbox.intersects(purpleFlower.hitbox) && purpleFlower.isAlive){
+                purpleFlower.isAlive = false;
+                purpleFlower.width = 0;
+                purpleFlower.height = 0;
+                stage = 2;
+            }
+            else if(mars1[i].hitbox.intersects(alien.hitbox) && mars1[i].isAlive){
+                System.out.println("crash");
+                stage=0;
+            }
+            else if(alien.hitbox.intersects(pinkFlower.hitbox) && pinkFlower.isAlive){
+                pinkFlower.isAlive = false;
+                pinkFlower.width = 0;
+                pinkFlower.height = 0;
+                stage = 5;
             }
         }
     }
@@ -105,9 +166,13 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
             octopus2.isAlive = false;
             Saturn.isAlive = true;
             g.drawImage(background, 0, 0, WIDTH, HEIGHT, null);
+            g.drawImage(number1, 200, 400, 30, 30, null);
             g.drawImage(Saturn.aliveImage,Saturn.xpos,Saturn.ypos,Saturn.width,Saturn.height,null);
             g.drawImage(alien.aliveImage,alien.xpos,alien.ypos,alien.width,alien.height,null);
             g.drawImage(Jupiter.aliveImage,Jupiter.xpos,Jupiter.ypos,Jupiter.width,Jupiter.height,null);
+            g.drawImage(number2, 600, 300, 30, 30, null);
+            g.drawImage(Mars.aliveImage,Mars.xpos,Mars.ypos,Mars.width,Mars.height,null);
+            g.drawImage(number3, 100, 100, 30, 30, null);
 
         }
         else if(stage == 1){
@@ -136,6 +201,37 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
         }
         else if (stage ==3){
             g.drawImage(backgroundPlanet2, 0, 0, WIDTH, HEIGHT, null);
+            for (int i = 0; i < octopus1.length; i++) {
+                octopus1[i].isAlive = false;
+            }
+            for (int i = 0; i < jupiter1.length; i++) {
+                jupiter1[i].isAlive = true;
+                g.drawImage(alien.aliveImage,alien.xpos,alien.ypos,alien.width,alien.height,null);
+                g.drawImage(jupiter1[i].aliveImage,jupiter1[i].xpos,jupiter1[i].ypos,jupiter1[i].width,jupiter1[i].height,null);
+                purpleFlower.isAlive = true;
+                g.drawImage(purpleFlower.aliveImage,purpleFlower.xpos,purpleFlower.ypos,purpleFlower.width,purpleFlower.height,null);
+            }
+
+        }
+        else if (stage == 4){
+            for (int i = 0; i < octopus1.length; i++) {
+                octopus1[i].isAlive = false;
+            }
+            for (int i = 0; i < jupiter1.length; i++) {
+                jupiter1[i].isAlive = false;
+            }
+            g.drawImage(backgroundPlanet3, 0, 0, WIDTH, HEIGHT, null);
+            g.drawImage(alien.aliveImage,alien.xpos,alien.ypos,alien.width,alien.height,null);
+            for (int i = 0; i < mars1.length; i++) {
+                mars1[i].isAlive = true;
+                g.drawImage(mars1[i].aliveImage,mars1[i].xpos,mars1[i].ypos,mars1[i].width,mars1[i].height,null);
+            }
+            pinkFlower.isAlive = true;
+            g.drawImage(pinkFlower.aliveImage,pinkFlower.xpos,pinkFlower.ypos,pinkFlower.width,pinkFlower.height,null);
+        }
+        else if (stage == 5){
+            g.drawImage(finalWinScreen, 0, 0, WIDTH, HEIGHT, null);
+
         }
 
 
@@ -270,13 +366,17 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
         System.out.println("Mouse clicked");
         int mouseX = e.getX();
         int mouseY = e.getY();
+        System.out.println(Jupiter.hitbox.contains(mouseX,mouseY));
+        System.out.println(Jupiter.isAlive);
+        System.out.println(stage);
         if (Saturn.hitbox.contains(mouseX,mouseY)){
             System.out.println("Clicked on Planet");
         }
         else if (star.hitbox.contains(mouseX,mouseY) && star.isAlive == true && stage ==2){
+            stage = 0;
             System.out.println("clicked on star");
         }
-        else if (Jupiter.hitbox.contains(mouseX,mouseY) && Jupiter.isAlive == true && stage ==1){
+        else if (Jupiter.hitbox.contains(mouseX,mouseY) && Jupiter.isAlive == true && stage ==0){
             System.out.println("clicked on Planet!");
         }
         else{
@@ -294,11 +394,15 @@ public class NewGame implements Runnable, KeyListener, MouseListener {
             System.out.println("Clicked on Planet");
             stage = 1;
         }
+        /*
         else if(star.hitbox.contains(mouseX,mouseY) && star.isAlive == true && stage ==2){
             stage = 1;
-        }
-        else if ( Jupiter.hitbox.contains(mouseX,mouseY) && Jupiter.isAlive == true && stage == 1){
+        }*/
+        else if ( Jupiter.hitbox.contains(mouseX,mouseY) && Jupiter.isAlive == true && stage == 0){
             stage = 3;
+        }
+        else if ( Mars.hitbox.contains(mouseX,mouseY) && Mars.isAlive == true && stage == 0){
+            stage = 4;
         }
         else{
             System.out.println("Misclick");

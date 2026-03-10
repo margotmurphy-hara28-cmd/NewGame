@@ -30,7 +30,7 @@ public class Alien {    //all my variables are listed here
         height = heightInput;
         health = healthInput;
 
-        hitbox = new Rectangle(xpos, ypos, width, height);
+        hitbox = new Rectangle( );
 
     }
 

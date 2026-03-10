@@ -1,3 +1,5 @@
+import org.w3c.dom.css.Rect;
+
 import java.awt .*;
 
 public class nextStep {    //all my variables are listed here
@@ -34,6 +36,6 @@ public class nextStep {    //all my variables are listed here
             width = widthInput;
             height = heightInput;
         }
-
+        hitbox = new Rectangle(xpos, ypos, width, height);
     }
 }
